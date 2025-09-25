@@ -1,0 +1,269 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Ylianst/MeshCentral/master/meshcentral-config-schema.json",
+  "settings": {
+    "cert": "meshcentral.example.com",
+    "mongoDb": "mongodb://127.0.0.1:27017/meshcentral",
+    "mongoDbName": "meshcentral",
+    "WANonly": true,
+    "LANonly": false,
+    "sessionKey": "MyReallySecretPassword1",
+    "sessionSameSite": "strict",
+    "dbEncryptKey": "MyReallySecretPassword2",
+    "port": 443,
+    "aliasPort": 443,
+    "redirPort": 80,
+    "redirAliasPort": 80,
+    "agentPort": 4433,
+    "agentAliasPort": 4433,
+    "exactPorts": false,
+    "allowLoginToken": false,
+    "allowFraming": false,
+    "cookieIpCheck": true,
+    "cookieEncoding": "hex",
+    "maxInvalidLogin": {
+      "time": 10,
+      "count": 5,
+      "coolofftime": 10
+    },
+    "autoBackup": {
+      "backupIntervalHours": 24,
+      "keepLastDaysBackup": 10,
+      "zipPassword": "MyBackupPassword",
+      "backupPath": "./meshcentral-backups"
+    },
+    "compression": true,
+    "wsCompression": false,
+    "agentWsCompression": false,
+    "meshErrorLogPath": "./meshcentral-logs",
+    "npmPath": "npm",
+    "npmProxy": null,
+    "allowHighQualityDesktop": true,
+    "desktopMultiplexPort": 0,
+    "userAllowedIP": "127.0.0.1,::1,192.168.1.0/24",
+    "userBlockedIP": "",
+    "agentAllowedIP": "",
+    "agentBlockedIP": "",
+    "authLog": "./meshcentral-logs/auth.log",
+    "manageAllowedIP": "127.0.0.1,::1",
+    "tlsOffload": false,
+    "trustedProxy": "",
+    "mpsPort": 4433,
+    "mpsAliasPort": 4433,
+    "no2FactorAuth": false,
+    "log": "main,web,cert,db,email,amt,mps,agent,host,server,auth,swarm,peer,web2,cmd,httpheaders,websocket,relay"
+  },
+  "domains": {
+    "": {
+      "title": "My MeshCentral Server",
+      "title2": "Secure Remote Management",
+      "minify": 1,
+      "newAccounts": true,
+      "newAccountsUserGroups": ["default"],
+      "userNameIsEmail": false,
+      "newAccountEmailDomains": ["gmail.com", "outlook.com"],
+      "accountInvitationCodes": false,
+      "agentInviteCodes": false,
+      "mesh": {
+        "maxDevices": 100,
+        "maxGroups": 10
+      },
+      "userQuota": -1,
+      "meshQuota": -1,
+      "maxDeviceView": 1000,
+      "maxDevicesPerUser": 100,
+      "maxUserSessions": 10,
+      "maxAgentSessions": 50,
+      "agentPing": 60,
+      "agentPong": 300,
+      "agentMaxKeepalive": 60,
+      "noAgentUpdate": false,
+      "meshAgentUpdateCheck": 4,
+      "autoRemoveInactiveDevices": 0,
+      "coreServer": "",
+      "redirPort": 80,
+      "certUrl": "",
+      "loginKey": ["abc", "def"],
+      "agentKey": ["ghi", "jkl"],
+      "authStrategies": {
+        "twitter": {
+          "clientid": "your-twitter-client-id",
+          "clientsecret": "your-twitter-client-secret",
+          "callbackurl": "https://meshcentral.example.com/auth-twitter-callback"
+        },
+        "google": {
+          "clientid": "your-google-client-id",
+          "clientsecret": "your-google-client-secret",
+          "callbackurl": "https://meshcentral.example.com/auth-google-callback"
+        },
+        "github": {
+          "clientid": "your-github-client-id",
+          "clientsecret": "your-github-client-secret",
+          "callbackurl": "https://meshcentral.example.com/auth-github-callback"
+        },
+        "reddit": {
+          "clientid": "your-reddit-client-id",
+          "clientsecret": "your-reddit-client-secret",
+          "callbackurl": "https://meshcentral.example.com/auth-reddit-callback"
+        },
+        "azure": {
+          "clientid": "your-azure-client-id",
+          "clientsecret": "your-azure-client-secret",
+          "tenantid": "your-azure-tenant-id",
+          "callbackurl": "https://meshcentral.example.com/auth-azure-callback"
+        },
+        "oidc": {
+          "issuer": "https://your-oidc-provider.com",
+          "clientid": "your-oidc-client-id",
+          "clientsecret": "your-oidc-client-secret",
+          "callbackurl": "https://meshcentral.example.com/auth-oidc-callback"
+        },
+        "saml": {
+          "cert": "samlcert.pem",
+          "idpurl": "https://your-saml-idp.com/saml/sso",
+          "callbackurl": "https://meshcentral.example.com/auth-saml-callback"
+        },
+        "ldap": {
+          "url": "ldap://your-ldap-server.com:389",
+          "binddn": "cn=admin,dc=example,dc=com",
+          "bindcredentials": "admin-password",
+          "searchbase": "ou=users,dc=example,dc=com",
+          "searchfilter": "(uid={{username}})"
+        }
+      },
+      "passwordRequirements": {
+        "min": 8,
+        "max": 128,
+        "upper": 1,
+        "lower": 1,
+        "numeric": 1,
+        "nonalpha": 0,
+        "reset": false,
+        "force2factor": false,
+        "skip2factor": "",
+        "oldPasswordBan": 10,
+        "banCommonPasswords": true
+      },
+      "twoFactorCookieDurationDays": 30,
+      "auth": "account",
+      "authlog": "./meshcentral-logs/auth.log",
+      "mailServer": {
+        "type": "smtp",
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "from": "noreply@meshcentral.example.com",
+        "user": "your-email@gmail.com",
+        "pass": "your-email-password",
+        "tls": true,
+        "tlscertcheck": false,
+        "tlsstrict": true
+      },
+      "sms": {
+        "provider": "twilio",
+        "sid": "your-twilio-sid",
+        "auth": "your-twilio-auth-token",
+        "from": "+1234567890"
+      },
+      "messenger": {
+        "provider": "telegram",
+        "token": "your-telegram-bot-token"
+      },
+      "limits": {
+        "maxUserAccounts": 1000,
+        "maxUserSessions": 10,
+        "maxAgentSessions": 50,
+        "maxSingleUserSessions": 10,
+        "throttleCommands": true,
+        "maxDeviceGroups": 128,
+        "maxDevicesPerGroup": 200,
+        "maxUserGroups": 128,
+        "maxUsersPerGroup": 200
+      },
+      "amtManager": {
+        "adminAccounts": [{
+          "name": "admin",
+          "pass": "P@ssw0rd"
+        }],
+        "environmentDetection": [
+          "Intel(R) AMT"
+        ],
+        "wifiProfiles": [{
+          "name": "MyWiFiProfile",
+          "ssid": "MyWiFiNetwork",
+          "password": "MyWiFiPassword",
+          "type": "wpa2-psk"
+        }],
+        "tlsConfig": 1,
+        "rootCertCN": "MeshCentralRoot"
+      },
+      "clipBoard": true,
+      "localization": true,
+      "novnc": true,
+      "mstsc": true,
+      "ssh": true,
+      "files": true,
+      "webRelay": true,
+      "desktopRelay": true,
+      "terminalRelay": true,
+      "p2pRelay": false,
+      "localRelay": false,
+      "meshRelay": true,
+      "guestDeviceSharing": true,
+      "maxMeshAgentCores": 5,
+      "meshAgentBinaryHashCheck": true,
+      "meshAgentIdleTimeout": 150,
+      "agentFileInfo": true,
+      "maxDeviceFileSize": 5000000,
+      "meshCommander": true,
+      "meshErrorLogPath": "./meshcentral-logs",
+      "agentConsoleProxy": true,
+      "browserPing": 60000,
+      "browserPong": 5000,
+      "agentPing": 60000,
+      "agentPong": 300000,
+      "geoLocation": true,
+      "selfUpdate": false,
+      "plugins": {
+        "enabled": false,
+        "list": []
+      },
+      "userSessions": {
+        "tokenHandler": false,
+        "tokenHandlerTwoFactor": false
+      },
+      "webPush": {
+        "email": "mailto:admin@meshcentral.example.com"
+      }
+    }
+  },
+  "letsencrypt": {
+    "email": "admin@meshcentral.example.com",
+    "names": "meshcentral.example.com",
+    "skipChallengeVerification": false,
+    "production": false
+  },
+  "peers": {
+    "serverId": "meshcentral1",
+    "servers": {
+      "meshcentral1": {
+        "url": "https://meshcentral1.example.com:443/"
+      },
+      "meshcentral2": {
+        "url": "https://meshcentral2.example.com:443/"
+      }
+    }
+  },
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "from": "noreply@meshcentral.example.com",
+    "user": "your-email@gmail.com",
+    "pass": "your-email-password",
+    "tls": true,
+    "tlscertcheck": false,
+    "tlsstrict": true
+  },
+  "sendmail": {
+    "newline": "unix",
+    "path": "/usr/sbin/sendmail"
+  }
+}
